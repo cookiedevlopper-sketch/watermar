@@ -1,0 +1,9 @@
+local watermark = Library:AddDraggableLabel("Lunar Hub | 0 FPS | 0 ms")
+
+task.spawn(function()
+    while task.wait(0.5) do
+        local fps = math.floor(1 / R.RenderStepped:Wait())
+        local ping = math.floor(game:GetService("Stats").Network.ServerStatsItem["Data Ping"]:GetValue())
+        watermark:SetText(string.format("Lunar Hub | %d FPS | %d ms", fps, ping))
+    end
+end)
